@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR | Avant-Garde Coffee</title>
+
+    <!-- Luxury Font Stack -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@200;300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === SYSTEM & VARS === */
+        :root {
+            --obsidian: #030303;
+            --carbon: #0c0c0e;
+            --smoke: #161618;
+            --gold: #dfba6b;
+            --gold-glow: rgba(223, 186, 107, 0.15);
+            --white: #ffffff;
+            --ash: #88888b;
+            --glass-bg: rgba(20, 20, 22, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-sans: 'Outfit', sans-serif;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            cursor: none !important; /* Hiding default cursor for custom cursor */
+        }
+
+        body {
+            background-color: var(--obsidian);
+            color: var(--white);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        ::selection { background: var(--gold); color: var(--obsidian); }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--obsidian); }
+        ::-webkit-scrollbar-thumb { background: var(--smoke); border-radius: 10px; }
+
+        /* === GRAIN OVERLAY (Premium Print Feel) === */
+        .grain {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none; z-index: 9999; opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* === CUSTOM CURSOR === */
+        .cursor-dot, .cursor-outline {
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            border-radius: 50%; z-index: 10000; pointer-events: none;
+        }
+        .cursor-dot {
+            width: 8px; height: 8px; background-color: var(--gold);
+        }
+        .cursor-outline {
+            width: 40px; height: 40px; border: 1px solid var(--gold-glow);
+            transition: width 0.2s, height 0.2s, background-color 0.2s;
+        }
+        .cursor-hover .cursor-outline {
+            width: 60px; height: 60px; background-color: rgba(223, 186, 107, 0.1); border-color: transparent; backdrop-filter: blur(2px);
+        }
+
+        /* === TYPOGRAPHY === */
+        h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; }
+        .text-jumbo { font-size: clamp(5rem, 15vw, 15rem); letter-spacing: -0.02em; }
+        .text-display { font-size: clamp(3rem, 6vw, 6rem); letter-spacing: -0.02em; }
+        p { font-size: clamp(1rem, 1.2vw, 1.2rem); color: var(--ash); font-weight: 300; line-height: 1.6; }
+        
+        .gold-text {
+            background: linear-gradient(to right, #ebd197, #b88d3e);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* === NAVIGATION === */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 2.5rem 4vw;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; mix-blend-mode: difference;
+        }
+        .logo { font-family: var(--font-display); font-size: 2rem; color: var(--white); font-style: italic; text-decoration: none; font-weight: 600;}
+        .menu-btn { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--white); text-decoration: none; border-bottom: 1px solid transparent; transition: 0.3s; }
+        
+        /* === UI BUTTONS === */
+        .btn-premium {
+            position: relative; padding: 1.2rem 3rem; background: transparent; border: 1px solid var(--gold);
+            color: var(--gold); font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 2px;
+            font-size: 0.8rem; overflow: hidden; display: inline-block; text-decoration: none;
+            transition: color 0.4s ease;
+        }
+        .btn-premium::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: var(--gold); transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: -1; transform-origin: right;
+        }
+        .btn-premium:hover { color: var(--obsidian); font-weight: 600; }
+        .btn-premium:hover::before { left: 0; transform: scaleX(1); transform-origin: left; }
+
+        /* === SECTIONS & LAYOUT === */
+        section { position: relative; width: 100%; padding: 10vh 4vw; }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            position: relative; overflow: hidden;
+        }
+        .hero-img-container {
+            position: absolute; right: 10%; top: 20%; width: 40%; height: 65vh;
+            background: url('https://images.unsplash.com/photo-1611162458324-aae4eb4129a4?q=80&w=1500&auto=format&fit=crop') center/cover;
+            border-radius: 300px 300px 0 0; z-index: -1; opacity: 0.7; filter: grayscale(100%) contrast(120%);
+            transition: filter 0.5s ease;
+        }
+        .hero-img-container::after {
+            content:''; position: absolute; bottom:0; width: 100%; height: 50%;
+            background: linear-gradient(to top, var(--obsidian), transparent);
+        }
+        .hero-img-container:hover { filter: grayscale(0%) contrast(100%) brightness(70%); }
+
+        .hero h1 { position: relative; z-index: 2; margin-top: auto; padding-bottom: 2rem; line-height: 0.8; }
+        .hero h1 span { display: block; overflow: hidden; }
+        .hero h1 span span { display: inline-block; transform: translateY(110%); }
+
+        .hero-footer {
+            display: flex; justify-content: space-between; align-items: flex-end; width: 60%;
+            margin-bottom: 4vh; z-index: 2; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;
+        }
+
+        /* Ambient Glow Behind Sections */
+        .ambient-glow {
+            position: absolute; width: 60vw; height: 60vw; background: radial-gradient(circle, var(--gold-glow) 0%, transparent 60%);
+            top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 0; filter: blur(90px);
+        }
+
+        /* === IMMERSIVE CALCULATOR === */
+        .lab-section {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        
+        .calculator-glass {
+            position: relative; width: 100%; max-width: 1300px;
+            background: var(--glass-bg); backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border); padding: 5rem 4rem; z-index: 2;
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+        }
+        
+        /* Slider side */
+        .slider-wrapper { margin-top: 4rem; }
+        .slider-labels { display: flex; justify-content: space-between; margin-bottom: 2rem; color: var(--ash); font-size: 0.9rem; letter-spacing: 2px;}
+        .dynamic-cup-val { font-family: var(--font-display); font-size: 6rem; line-height: 1; color: var(--gold); }
+        
+        /* Ultra Custom Track Input */
+        .luxury-range {
+            -webkit-appearance: none; width: 100%; background: transparent; position: relative;
+            padding: 2rem 0; outline: none;
+        }
+        .luxury-range::-webkit-slider-runnable-track {
+            width: 100%; height: 2px; background: rgba(255, 255, 255, 0.1); border-radius: 2px;
+            cursor: none;
+        }
+        .luxury-range::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 20px; width: 20px; background: var(--obsidian);
+            border: 2px solid var(--gold); border-radius: 50%; margin-top: -9px;
+            box-shadow: 0 0 20px var(--gold); cursor: none;
+            transition: transform 0.1s ease;
+        }
+        .luxury-range:active::-webkit-slider-thumb { transform: scale(1.3); }
+
+        /* Readout side */
+        .calc-readout {
+            border-left: 1px solid rgba(255,255,255,0.05); padding-left: 4rem;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .readout-item { margin-bottom: 3rem; }
+        .readout-label {
+            text-transform: uppercase; font-size: 0.75rem; letter-spacing: 3px; color: var(--ash);
+            margin-bottom: 0.5rem; display: block;
+        }
+        .readout-val { font-family: var(--font-display); font-size: 3.5rem; line-height: 1; color: var(--white); font-weight: 300;}
+        
+        .main-readout .readout-val { font-size: 7rem; background: linear-gradient(to bottom right, #fff, #777); -webkit-background-clip: text; -webkit-text-fill-color: transparent;}
+
+        /* Scroll Revels */
+        .reveal-up { transform: translateY(80px); opacity: 0; transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1), opacity 1.2s ease-out; }
+        .reveal-up.in-view { transform: translateY(0); opacity: 1; }
+        
+        .stagger-1 { transition-delay: 0.1s; }
+        .stagger-2 { transition-delay: 0.2s; }
+
+        /* Media Queries */
+        @media(max-width: 900px) {
+            .calculator-glass { grid-template-columns: 1fr; padding: 3rem 2rem; gap: 3rem;}
+            .calc-readout { border-left: none; border-top: 1px solid rgba(255,255,255,0.05); padding-left: 0; padding-top: 3rem; }
+            .hero-img-container { width: 80%; height: 50vh; top: 15%; right: auto; left: 50%; transform: translateX(-50%);}
+            .hero-footer { width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .text-display { font-size: 2.5rem;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cinematic Grain Overlay -->
+    <div class="grain"></div>
+
+    <!-- Custom Cursor UI -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Transparent Nav -->
+    <nav class="interactive">
+        <a href="#" class="logo">Noir</a>
+        <a href="#roastery" class="menu-btn interactive">The Ritual</a>
+    </nav>
+
+    <!-- Section 1: Cinematic Hero -->
+    <section class="hero" id="home">
+        <!-- Parallax BG Image -->
+        <div class="hero-img-container" data-speed="0.2"></div>
+        
+        <h1>
+            <span><span class="text-jumbo hero-title">O P U S</span></span><br>
+            <span><span class="text-jumbo hero-title gold-text" style="font-style: italic;">IN BLACK.</span></span>
+        </h1>
+        
+        <div class="hero-footer reveal-up">
+            <p style="max-width: 400px;">An uncompromising exploration of dark roast. <br>Roasted in secrecy. Delivered in isolation.</p>
+            <a href="#lab" class="btn-premium interactive">Curate your reserve</a>
+        </div>
+    </section>
+
+    <!-- Section 2: Narrative Text -->
+    <section class="story-section reveal-up" id="roastery" style="padding-top: 15vh; padding-bottom: 15vh; display:flex; justify-content: center; text-align: center;">
+        <div style="max-width: 900px;">
+            <p class="readout-label" style="color: var(--gold); margin-bottom: 2rem;">Philosophy</p>
+            <h2 class="text-display">"We do not mass-produce. We distill shadows, extracting heavy notes of dark cocoa, charred cedar, and midnight velvet from solitary estates."</h2>
+        </div>
+    </section>
+
+    <!-- Section 3: The Custom JavaScript Glassmorphism Calculator -->
+    <section class="lab-section" id="lab">
+        <div class="ambient-glow"></div>
+        
+        <div class="calculator-glass reveal-up">
+            
+            <div class="calc-input">
+                <p class="readout-label gold-text">A.I. Subscription Architect</p>
+                <h2 class="text-display" style="font-size: 3rem; margin-bottom: 1rem;">Dial your dosage.</h2>
+                <p>Fine-tune your daily intake. Our algorithm establishes your exact rotational fulfillment based on an 18-gram espresso yield standard.</p>
+                
+                <div class="slider-wrapper">
+                    <div class="dynamic-cup-val" id="ui-cups">2</div>
+                    <div class="slider-labels">
+                        <span>CUP PER DAY</span>
+                        <span style="text-align: right;">18G DOSE/CUP</span>
+                    </div>
+                    
+                    <input type="range" min="1" max="10" value="2" class="luxury-range interactive" id="cupSlider">
+                </div>
+            </div>
+
+            <div class="calc-readout">
+                <div class="readout-item main-readout reveal-up stagger-1">
+                    <span class="readout-label">Monthly Reserve Required</span>
+                    <div class="readout-val" id="ui-bags">2 <span style="font-size: 2rem; color: var(--ash);">BAGS</span></div>
+                    <p style="font-size: 0.8rem; margin-top: 10px;">x 250g Signature Whole Bean Pouches</p>
+                </div>
+
+                <div style="display: flex; gap: 3rem;">
+                    <div class="readout-item reveal-up stagger-2">
+                        <span class="readout-label">Monthly Mass</span>
+                        <div class="readout-val" style="font-size: 2rem;" id="ui-grams">1,080g</div>
+                    </div>
+                    
+                    <div class="readout-item reveal-up stagger-2">
+                        <span class="readout-label">Capital Yield</span>
+                        <div class="readout-val" style="font-size: 2rem;" id="ui-cost">$48</div>
+                    </div>
+                </div>
+
+                <a href="#" class="btn-premium interactive" style="width: 100%; text-align: center; margin-top: 1rem;">Finalize Allocation</a>
+            </div>
+
+        </div>
+    </section>
+    
+    <!-- Minimalist Footer -->
+    <section style="text-align: center; padding-top: 10vh; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 10vh;">
+        <h1 class="logo" style="font-size: 5rem; color: var(--smoke); -webkit-text-stroke: 1px rgba(255,255,255,0.2);">NOIR</h1>
+        <p style="margin-top: 2rem; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;">&copy; 2024 The Noir Reserve. Void where prohibited.</p>
+    </section>
+
+
+    <!-- === AGENCY JAVASCRIPT SYSTEM === -->
+    <script>
+        // 1. Initial Loading Animation & Hero Text Reveal
+        document.addEventListener("DOMContentLoaded", () => {
+            const heroText = document.querySelectorAll('.hero-title');
+            setTimeout(() => {
+                heroText.forEach(el => {
+                    el.style.transition = 'transform 1.4s cubic-bezier(0.19, 1, 0.22, 1)';
+                    el.style.transform = 'translateY(0)';
+                });
+            }, 300);
+        });
+
+        // 2. Ultra Smooth Custom Cursor System
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        
+        let mouseX = 0, mouseY = 0;
+        let outlineX = 0, outlineY = 0;
+        
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Dot follows instantly
+            cursorDot.style.left = `${mouseX}px`;
+            cursorDot.style.top = `${mouseY}px`;
+        });
+        
+        // Loop to make outline follow with 'magnetic' lag (Lerp math)
+        function animateCursor() {
+            let distX = mouseX - outlineX;
+            let distY = mouseY - outlineY;
+            
+            outlineX += distX * 0.15; // LERP speed
+            outlineY += distY * 0.15;
+            
+            cursorOutline.style.left = `${outlineX}px`;
+            cursorOutline.style.top = `${outlineY}px`;
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover states on interactive elements
+        const interactives = document.querySelectorAll('.interactive');
+        interactives.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+
+
+        // 3. Parallax Scroll Effect
+        const parallaxImg = document.querySelector('.hero-img-container');
+        window.addEventListener('scroll', () => {
+            let scrolled = window.scrollY;
+            if(parallaxImg && scrolled < window.innerHeight) {
+                // Parallax move up
+                parallaxImg.style.transform = `translateY(${scrolled * 0.2}px)`;
+            }
+        });
+
+        // 4. Scroll Reveal (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal-up');
+        const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if(!entry.isIntersecting) return;
+                entry.target.classList.add('in-view');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+
+        // 5. The Advanced Coffee Mathematics & Smooth Rolling Numbers
+        const cupSlider = document.getElementById('cupSlider');
+        const uiCups = document.getElementById('ui-cups');
+        const uiBags = document.getElementById('ui-bags');
+        const uiGrams = document.getElementById('ui-grams');
+        const uiCost = document.getElementById('ui-cost');
+
+        // Engine Variables
+        const DOSAGE_GRAMS = 18; 
+        const DAYS_IN_CYCLE = 30;
+        const GRAMS_PER_BAG = 250;
+        const COST_PER_BAG = 24.00; // Premium boutique pricing
+
+        // Function to Animate Number ticking
+        function animateValue(obj, start, end, duration, formatStr = "", appendStr = "") {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                
+                // easing out curve
+                const easeProgress = 1 - Math.pow(1 - progress, 3);
+                
+                let currentVal = Math.floor(easeProgress * (end - start) + start);
+                
+                if (formatStr === "currency") {
+                    obj.innerHTML = `$${currentVal}`;
+                } else if (formatStr === "comma") {
+                    obj.innerHTML = `${currentVal.toLocaleString()}g`;
+                } else {
+                    obj.innerHTML = `${currentVal} <span style="font-size: 2rem; color: var(--ash);">${appendStr}</span>`;
+                }
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    // force end state ensuring decimals/formatting is strict on completion if needed
+                     if (formatStr === "currency") obj.innerHTML = `$${end}`;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Current memory values to animate FROM
+        let currBags = 2, currGrams = 1080, currCost = 48;
+
+        function runCoffeeAlgo() {
+            const cups = parseInt(cupSlider.value);
+            
+            // Instantly update dial number
+            uiCups.innerText = cups;
+
+            // Mathematics
+            const totalGrams = cups * DOSAGE_GRAMS * DAYS_IN_CYCLE;
+            const totalBags = Math.ceil(totalGrams / GRAMS_PER_BAG);
+            const totalCost = totalBags * COST_PER_BAG;
+
+            // Trigger animations
+            animateValue(uiBags, currBags, totalBags, 600, "", totalBags > 1 ? "BAGS" : "BAG");
+            animateValue(uiGrams, currGrams, totalGrams, 800, "comma");
+            animateValue(uiCost, currCost, totalCost, 800, "currency");
+
+            // Update state
+            currBags = totalBags;
+            currGrams = totalGrams;
+            currCost = totalCost;
+            
+            // CSS effect on glass container upon slide
+            const glass = document.querySelector('.calculator-glass');
+            glass.style.boxShadow = `0 40px 80px rgba(223, 186, 107, ${cups * 0.02})`;
+        }
+
+        cupSlider.addEventListener('input', runCoffeeAlgo);
+        
+        // Setup initial mathematical alignment on page load without animation jump
+        setTimeout(runCoffeeAlgo, 100);
+
+    </script>
+</body>
+</html>
